@@ -49,7 +49,7 @@ export const Contact = () => {
     return (
         <Section
             id="contact"
-            index="08"
+            index="09"
             label="Contact"
             title="Building something?"
             emphasis="Let's talk"

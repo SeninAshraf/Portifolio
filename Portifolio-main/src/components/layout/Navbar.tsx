@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Briefcase, FileText, FolderGit2, Mail, Presentation, Trophy, User, BarChart3 } from 'lucide-react';
+import { Briefcase, FileText, FolderGit2, Mail, Presentation, Trophy, User, BarChart3, Workflow } from 'lucide-react';
 import { useActiveSection } from '../../hooks/useActiveSection';
 import { ThemeToggle } from '../ui/ThemeToggle';
 import { openResume, RESUME_HREF } from '../../lib/resume';
@@ -7,6 +7,7 @@ import { openResume, RESUME_HREF } from '../../lib/resume';
 const navLinks = [
     { id: 'about', label: 'About', Icon: User },
     { id: 'experience', label: 'Experience', Icon: Briefcase },
+    { id: 'automation', label: 'Case study', Icon: Workflow, desktopOnly: true },
     { id: 'work', label: 'Projects', Icon: FolderGit2 },
     { id: 'achievements', label: 'Honors', Icon: Trophy },
     { id: 'programs', label: 'Workshops', Icon: Presentation },

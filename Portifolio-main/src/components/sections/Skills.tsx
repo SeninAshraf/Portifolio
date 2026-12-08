@@ -38,7 +38,7 @@ const community = [
 export const Skills = () => (
     <Section
         id="skills"
-        index="06"
+        index="07"
         label="Track record"
         title="The work,"
         emphasis="in numbers"

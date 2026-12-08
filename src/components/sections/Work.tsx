@@ -101,7 +101,7 @@ export const Work = () => {
     return (
         <Section
             id="work"
-            index="03"
+            index="04"
             label="Projects"
             title="Things I've"
             emphasis="built"

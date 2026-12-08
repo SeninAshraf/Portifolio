@@ -30,7 +30,7 @@ const posts = [
 export const LinkedInUpdates = () => (
     <Section
         id="linkedin-updates"
-        index="07"
+        index="08"
         label="Writing"
         title="Shared on"
         emphasis="LinkedIn"

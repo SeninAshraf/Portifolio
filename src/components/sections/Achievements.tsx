@@ -43,7 +43,7 @@ const achievements = [
 ];
 
 export const Achievements = () => (
-    <Section id="achievements" index="04" label="Honors" title="Hackathons" emphasis="& honors" intro="Podium finishes from competitive hackathons and recognition for academic work.">
+    <Section id="achievements" index="05" label="Honors" title="Hackathons" emphasis="& honors" intro="Podium finishes from competitive hackathons and recognition for academic work.">
         <div className="mx-auto grid max-w-wide gap-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
             {achievements.map((item, index) => (
                 <motion.figure

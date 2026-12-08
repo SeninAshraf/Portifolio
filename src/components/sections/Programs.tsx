@@ -69,7 +69,7 @@ const programs: Program[] = [
 export const Programs = () => (
     <Section
         id="programs"
-        index="05"
+        index="06"
         label="Workshops"
         title="Teaching what I"
         emphasis="learn"
