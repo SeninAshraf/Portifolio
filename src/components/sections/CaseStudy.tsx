@@ -4,6 +4,7 @@ import { Bot, Check, Cloud, Copy, Monitor, ShieldCheck, Sparkles, UserCheck } fr
 import { Section } from '../ui/Section';
 import { Reveal } from '../ui/Reveal';
 import { Tape } from '../ui/Tape';
+import { ComicStory } from '../ui/ComicStory';
 
 type Kind = 'desktop' | 'cloud' | 'person';
 
@@ -148,7 +149,7 @@ const TicketDemo = ({ step }: { step: number }) => {
                     Stage {step + 1} of 6 · <span className="text-ink">{stages[step].name}</span>
                 </p>
             </div>
-            <p className="mt-3 text-center font-mono text-[10px] uppercase tracking-[0.14em] text-faint">Fig. 02 — Illustration with a sample ticket</p>
+            <p className="mt-3 text-center font-mono text-[10px] uppercase tracking-[0.14em] text-faint">Fig. 03 — One sample ticket, stage by stage</p>
         </div>
     );
 };
@@ -175,6 +176,16 @@ export const CaseStudy = () => {
             intro="An AI ticket-reply automation built with Power Automate: a chain of flows drafts replies to open support tickets, and nothing is posted until a person approves it."
         >
             <div className="mx-auto max-w-wide">
+                {/* The story as an animated comic */}
+                <Reveal className="mb-20">
+                    <div className="mx-auto max-w-[56rem]">
+                        <ComicStory />
+                        <p className="mt-4 text-center font-mono text-[10px] uppercase tracking-[0.14em] text-faint">
+                            Fig. 02 — The story in seven panels · illustrative, with sample questions
+                        </p>
+                    </div>
+                </Reveal>
+
                 <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-12">
                     <Reveal>
                         <TicketDemo step={step} />

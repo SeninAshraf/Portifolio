@@ -131,3 +131,14 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Comic halftone: accent dots that fade across the panel, over warm paper */
+.comic-halftone {
+  background-color: rgb(var(--paper));
+  background-image:
+    radial-gradient(rgb(var(--accent) / 0.16) 1.4px, transparent 1.6px),
+    radial-gradient(rgb(var(--ink) / 0.05) 1px, transparent 1px);
+  background-size: 12px 12px, 22px 22px;
+  background-position: 0 0, 6px 6px;
+  -webkit-mask-image: none;
+}
