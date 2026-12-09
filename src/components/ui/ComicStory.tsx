@@ -91,16 +91,30 @@ const Ticket = ({
 );
 
 /** A simple comic character drawn in ink: the support agent or the reviewer. */
-const Character = ({ mood, hair = 'short', className = '' }: { mood: 'stressed' | 'tired' | 'happy' | 'focused'; hair?: 'short' | 'bun'; className?: string }) => (
+const shirts = { accent: 'rgb(var(--accent))', kraft: 'rgb(var(--kraft))', sky: '#5aa9e6' };
+
+const Character = ({
+    mood,
+    hair = 'short',
+    shirt = 'accent',
+    className = '',
+}: {
+    mood: 'stressed' | 'tired' | 'happy' | 'focused' | 'curious';
+    hair?: 'short' | 'bun' | 'long';
+    shirt?: keyof typeof shirts;
+    className?: string;
+}) => (
     <svg viewBox="0 0 100 110" className={className} aria-hidden>
         {/* body */}
-        <path d="M18 108c2-22 15-32 32-32s30 10 32 32" fill="rgb(var(--accent))" stroke="rgb(var(--ink))" strokeWidth="3" strokeLinejoin="round" />
+        <path d="M18 108c2-22 15-32 32-32s30 10 32 32" fill={shirts[shirt]} stroke="rgb(var(--ink))" strokeWidth="3" strokeLinejoin="round" />
         <path d="M42 78l8 10 8-10" fill="none" stroke="rgb(var(--ink))" strokeWidth="3" strokeLinejoin="round" />
         {/* head */}
         <circle cx="50" cy="44" r="24" fill="rgb(var(--card))" stroke="rgb(var(--ink))" strokeWidth="3" />
         {/* hair */}
         {hair === 'short' ? (
             <path d="M26 42c0-16 11-24 24-24s25 8 24 22c-8-8-20-10-30-6-6 2-12 4-18 8z" fill="rgb(var(--ink))" />
+        ) : hair === 'long' ? (
+            <path d="M24 66c-4-30 6-48 26-48s30 18 26 48c-3-12-4-22-8-28-8 4-24 4-36 0-4 6-5 16-8 28z" fill="rgb(var(--ink))" />
         ) : (
             <>
                 <circle cx="50" cy="16" r="9" fill="rgb(var(--ink))" />
@@ -125,6 +139,7 @@ const Character = ({ mood, hair = 'short', className = '' }: { mood: 'stressed' 
         )}
         {/* mouth */}
         {mood === 'happy' && <path d="M41 56q9 9 18 0" fill="none" stroke="rgb(var(--ink))" strokeWidth="3" strokeLinecap="round" />}
+ {mood === 'curious' && <path d="M44 58q6 4 12 0" fill="none" stroke="rgb(var(--ink))" strokeWidth="3" strokeLinecap="round" />}
         {mood === 'focused' && <path d="M43 58h14" stroke="rgb(var(--ink))" strokeWidth="3" strokeLinecap="round" />}
         {(mood === 'stressed' || mood === 'tired') && <path d="M42 60q8-6 16 0" fill="none" stroke="rgb(var(--ink))" strokeWidth="3" strokeLinecap="round" />}
         {/* sweat drop */}
@@ -190,8 +205,49 @@ const queue = [
 
 const scenes: Scene[] = [
     {
-        title: 'The queue',
-        caption: 'Monday, 9:00 AM. WFH and leave questions land in the helpdesk faster than one person can answer them.',
+        title: 'The setting',
+        caption: 'Employees send HR questions (work from home, leave, payslips) to an online helpdesk. Each question becomes a “ticket” that waits for someone to reply.',
+        duration: 6000,
+        render: () => (
+            <div className="flex h-full flex-col justify-center gap-4 sm:gap-6">
+                <div className="grid grid-cols-3 items-end gap-2 sm:gap-6">
+                    {[
+                        { q: 'Can I work from home on Friday?', mood: 'curious' as const, hair: 'short' as const, shirt: 'sky' as const },
+                        { q: 'How many leave days do I have left?', mood: 'curious' as const, hair: 'long' as const, shirt: 'kraft' as const },
+                        { q: 'Where’s my payslip?', mood: 'curious' as const, hair: 'bun' as const, shirt: 'accent' as const },
+                    ].map((p, i) => (
+                        <div key={p.q} className="flex flex-col items-center gap-2">
+                            <Bubble delay={0.4 + i * 0.6} className="!px-2 text-center !text-[10px] min-[460px]:!text-[12px] sm:!px-3 sm:!text-[14px]">
+                                {p.q}
+                            </Bubble>
+                            <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 + i * 0.6 }}>
+                                <Character mood={p.mood} hair={p.hair} shirt={p.shirt} className="h-16 w-16 sm:h-28 sm:w-28" />
+                            </motion.div>
+                        </div>
+                    ))}
+                </div>
+                <motion.div
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 2.6 }}
+                    className="flex flex-wrap items-center justify-center gap-2 sm:gap-3"
+                >
+                    <span className="font-serif text-[15px] italic text-ink sm:text-[20px]">each question becomes a</span>
+                    <motion.span
+                        initial={{ rotate: -8, scale: 0.6 }}
+                        animate={{ rotate: -3, scale: 1 }}
+                        transition={{ delay: 3, type: 'spring', stiffness: 400, damping: 14 }}
+                        className={`rounded-md ${ink} bg-kraft/60 px-2 py-1 font-mono text-[11px] uppercase tracking-[0.14em] text-ink ${hardShadow} sm:text-[13px]`}
+                    >
+                        Ticket #1045
+                    </motion.span>
+                </motion.div>
+            </div>
+        ),
+    },
+    {
+        title: 'The issue',
+        caption: 'The issue: questions arrived faster than the HR team could answer them, so the pile of unanswered tickets kept growing.',
         duration: 5200,
         render: () => (
             <div className="flex h-full flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
@@ -219,8 +275,8 @@ const scenes: Scene[] = [
         ),
     },
     {
-        title: 'Same question, again',
-        caption: 'The same few answers get typed again and again, by hand, ticket after ticket.',
+        title: 'The problem',
+        caption: 'The problem: most were the same few questions, answered by hand every single time. Slow for employees, draining for the team.',
         duration: 5200,
         render: () => (
             <div className="relative flex h-full flex-col justify-center gap-3 sm:flex-row sm:items-center sm:gap-8">
@@ -228,6 +284,15 @@ const scenes: Scene[] = [
                     <Bubble delay={0.1} className="self-start">How do I apply for WFH?</Bubble>
                     <Bubble delay={0.7} className="ml-6 self-start">How do I apply for WFH??</Bubble>
                     <Bubble delay={1.3} className="ml-2 self-start">WFH tomorrow — how do I apply?</Bubble>
+                    <motion.span
+                        aria-hidden
+                        initial={{ opacity: 0, scale: 2, rotate: -12 }}
+                        animate={{ opacity: 1, scale: 1, rotate: -4 }}
+                        transition={{ type: 'spring', stiffness: 500, damping: 18, delay: 3.2 }}
+                        className="ml-4 self-start font-serif text-[20px] italic leading-none text-accent [text-shadow:2px_2px_0_rgb(var(--ink))] sm:text-[30px]"
+                    >
+                        Still waiting…
+                    </motion.span>
                 </div>
                 <div className="relative flex shrink-0 flex-col items-center sm:w-[38%]">
                     <Bubble delay={2} tail="right" tone="accent" className="mb-3 max-w-[15rem] self-center">
@@ -237,24 +302,25 @@ const scenes: Scene[] = [
                     <Sfx className="-right-1 bottom-2 sm:right-2" delay={3.6} rotate={8}>
                         Sigh…
                     </Sfx>
+
                 </div>
             </div>
         ),
     },
     {
-        title: 'Enter the flows',
-        caption: 'So I automated the repetitive part with Power Automate, and kept a person in charge of every answer.',
+        title: 'My idea',
+        caption: 'My idea: build AI agents with Power Automate to do the repetitive work, while a person stays in control of every reply.',
         duration: 5200,
         render: () => (
             <div className="flex h-full flex-col items-center justify-center gap-4 sm:flex-row sm:gap-10">
                 <div className="flex flex-col items-center gap-3">
                     <Bubble delay={0.5} tail="left" className="max-w-[17rem] text-center">
-                        <Words text="Let’s automate the boring part — but a human still says yes." delay={0.6} step={0.06} />
+                        <Words text="What if AI drafts the answers, and a person just checks them?" delay={0.6} step={0.06} />
                     </Bubble>
                     <Senin className="h-20 w-20 sm:h-32 sm:w-32" />
                 </div>
                 <div className="grid grid-cols-5 gap-2 sm:gap-3">
-                    {['Collect', 'Dedupe', 'Draft', 'Queue', 'Post'].map((f, i) => (
+                    {['Collect', 'Sort', 'Draft', 'Check', 'Reply'].map((f, i) => (
                         <motion.div
                             key={f}
                             initial={{ opacity: 0, y: 20, rotate: -10 }}
@@ -283,8 +349,8 @@ const scenes: Scene[] = [
         ),
     },
     {
-        title: 'Collect, skip repeats',
-        caption: 'A desktop flow collects every open ticket, and a cloud flow adds each one to a central list exactly once.',
+        title: 'Step 1 · Collect',
+        caption: 'Step 1 · Collect: a software bot gathers every new question into one list, and skips any it has already seen.',
         duration: 5200,
         render: () => (
             <div className="flex h-full flex-col justify-center gap-3 sm:flex-row sm:items-center sm:gap-4">
@@ -322,8 +388,8 @@ const scenes: Scene[] = [
         ),
     },
     {
-        title: 'AI drafts the reply',
-        caption: 'For every question without an answer, an AI prompt drafts a reply and parks it as pending.',
+        title: 'Step 2 · AI drafts',
+        caption: 'Step 2 · Draft: an AI model reads each question and writes a clear, polite reply, which waits for review.',
         duration: 5600,
         render: () => (
             <div className="flex h-full flex-col justify-center gap-3 sm:gap-4">
@@ -367,8 +433,8 @@ const scenes: Scene[] = [
         ),
     },
     {
-        title: 'A human says yes',
-        caption: 'A reviewer reads every draft, fixes what needs fixing, and approves it. Nothing goes out without that yes.',
+        title: 'Step 3 · Human check',
+        caption: 'Step 3 · Check: a person reviews every AI draft, fixes it if needed, and approves it. Nothing is sent without that yes.',
         duration: 5600,
         render: () => (
             <div className="flex h-full flex-col justify-center gap-3 sm:flex-row sm:items-center sm:gap-8">
@@ -416,8 +482,8 @@ const scenes: Scene[] = [
         ),
     },
     {
-        title: 'Posted. Resolved.',
-        caption: 'Approved replies are posted back, each ticket is resolved, and a stamp makes sure nothing is ever sent twice.',
+        title: 'Step 4 · Reply',
+        caption: 'Step 4 · Reply: approved answers go back to employees automatically, each ticket is closed, and none is ever answered twice.',
         duration: 6400,
         render: () => (
             <div className="flex h-full flex-col justify-center gap-3 sm:flex-row sm:items-center sm:gap-6">
