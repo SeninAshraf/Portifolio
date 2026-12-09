@@ -1,92 +1,10 @@
 import { useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
-import { GithubRepoCard, type GithubRepoCardProps } from '../ui/GithubRepoCard';
+import { GithubRepoCard } from '../ui/GithubRepoCard';
 import { Section } from '../ui/Section';
 import { Reveal } from '../ui/Reveal';
-
-const projects: GithubRepoCardProps[] = [
-    {
-        name: "Mentora",
-        tagline: "An AI faculty advisor parents can talk to, any hour",
-        description: "Bridges communication between educational institutions and parents: a 24/7 bilingual assistant that converses fluently in Malayalam and English, driven by custom institution logic.",
-        language: "Python",
-        languageColor: "#3572a5",
-        category: "AI & NLP",
-        tags: ["FastAPI", "Bilingual NLP", "Speech AI", "RAG"],
-        stars: 3,
-        forks: 1,
-        url: "https://github.com/SeninAshraf/Mentora",
-        art: "chat",
-    },
-    {
-        name: "Automated-Attendance-System",
-        tagline: "Attendance that recognises faces and ID cards",
-        description: "AI-powered biometric attendance using OpenCV with LBPH facial recognition and YOLO detection of student ID cards — real-time authentication with database sync.",
-        language: "Python",
-        languageColor: "#3572a5",
-        category: "Computer Vision",
-        tags: ["OpenCV", "LBPH", "YOLO", "Biometrics"],
-        stars: 4,
-        forks: 2,
-        url: "https://github.com/SeninAshraf/Automated-Attendance-System",
-        art: "eye",
-    },
-    {
-        name: "GUIDANCE",
-        tagline: "An AI career companion for students and job seekers",
-        description: "Generates personalised career roadmaps, runs interview simulations and enhances résumés with AI — built to empower students and tech job seekers.",
-        language: "JavaScript",
-        languageColor: "#f1e05a",
-        category: "Career Tech",
-        tags: ["React", "AI Agent", "TailwindCSS", "Node.js"],
-        stars: 2,
-        forks: 0,
-        url: "https://github.com/SeninAshraf/GUIDANCE",
-        art: "path",
-    },
-    {
-        name: "Meeting-Analyst",
-        tagline: "Meetings, transcribed and boiled down to actions",
-        description: "Speech-to-text tool and Chrome extension that records, transcribes and summarises Google Meet and Zoom calls, extracting the key action items.",
-        language: "JavaScript",
-        languageColor: "#f1e05a",
-        category: "AI & Productivity",
-        tags: ["Chrome Ext", "Speech-to-Text", "Summarization"],
-        stars: 2,
-        forks: 0,
-        url: "https://github.com/SeninAshraf/Meeting-Analyst",
-        art: "wave",
-    },
-    {
-        name: "Booking_System",
-        tagline: "Reservations with a schema that holds up",
-        description: "Reservation and booking management in Python with a relational schema, user authentication, an availability calendar and automated booking notifications.",
-        language: "Python",
-        languageColor: "#3572a5",
-        category: "Web & Systems",
-        tags: ["Python", "Database", "Backend Architecture", "APIs"],
-        stars: 1,
-        forks: 0,
-        url: "https://github.com/SeninAshraf/booking_system",
-        art: "calendar",
-    },
-    {
-        name: "GenArchAI",
-        tagline: "Generative AI for sketching system blueprints",
-        description: "A design explorer that helps engineers structure cloud solutions, weigh trade-offs and draft software blueprint diagrams with generative AI.",
-        language: "JavaScript",
-        languageColor: "#f1e05a",
-        category: "AI & Systems",
-        tags: ["Generative AI", "Architecture", "Design Patterns"],
-        stars: 1,
-        forks: 0,
-        url: "https://github.com/SeninAshraf/GenArchAI",
-        art: "nodes",
-    }
-];
-
-const categories = ['All', 'AI & NLP', 'Computer Vision', 'Career Tech', 'Web & Systems'];
+import { projects, categories } from '../../data/projects';
 
 export const Work = () => {
     const [selectedCategory, setSelectedCategory] = useState('All');

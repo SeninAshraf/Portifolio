@@ -1,18 +1,11 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Check, Copy, Github, Instagram, Linkedin, MapPin, Send } from 'lucide-react';
+import { ArrowUpRight, Check, Copy, MapPin, Send } from 'lucide-react';
 import { Section } from '../ui/Section';
 import { Reveal } from '../ui/Reveal';
 import { Barcode } from '../ui/Barcode';
 import { openResume, RESUME_HREF } from '../../lib/resume';
-
-const EMAIL = 'seninashraf765@gmail.com';
-
-const socials = [
-    { href: 'https://github.com/SeninAshraf', icon: Github, label: 'GitHub', handle: '@SeninAshraf' },
-    { href: 'https://www.linkedin.com/in/senin-ashraf-96a29b252', icon: Linkedin, label: 'LinkedIn', handle: 'Senin Ashraf' },
-    { href: 'https://www.instagram.com/_senin___', icon: Instagram, label: 'Instagram', handle: '@_senin___' },
-];
+import { EMAIL, socials } from '../../data/contact';
 
 const cardMotion = (rotate: number, delay: number) => ({
     initial: { opacity: 0, y: 30, rotate: 0 },

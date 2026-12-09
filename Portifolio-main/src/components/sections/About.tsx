@@ -1,38 +1,9 @@
 import { motion } from 'framer-motion';
-import { ArrowRight, Award, Brain, Cpu, Eye } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { Section } from '../ui/Section';
 import { Reveal } from '../ui/Reveal';
 import { Tape } from '../ui/Tape';
-
-const pillars = [
-    {
-        icon: Eye,
-        title: 'Computer Vision',
-        text: 'Facial biometrics, YOLO object detection, real-time video stream processing and LBPH algorithms.',
-    },
-    {
-        icon: Brain,
-        title: 'Applied AI & NLP',
-        text: 'Conversational AI agents, LLM prompting, domain-specific faculty advisors and audio synthesis.',
-    },
-    {
-        icon: Cpu,
-        title: 'Full-Stack Architecture',
-        text: 'Modern React, TypeScript and Python FastAPI, responsive UI systems and robust REST APIs.',
-    },
-    {
-        icon: Award,
-        title: 'Academic Distinction',
-        text: '8.22 CGPA — First Class with Distinction at MES College of Engineering, Kuttippuram.',
-    },
-];
-
-const facts = [
-    ['Degree', 'B.Tech, AI & Data Science'],
-    ['College', 'MESCE, Kuttippuram'],
-    ['Grade', '8.22 CGPA · First Class with Distinction'],
-    ['Based in', 'Ponnani, Kerala, India'],
-];
+import { pillars, facts } from '../../data/about';
 
 export const About = () => (
     <Section id="about" index="01" label="About" title="The engineer" emphasis="behind the code">

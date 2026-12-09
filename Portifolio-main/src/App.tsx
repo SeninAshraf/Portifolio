@@ -12,6 +12,7 @@ import { LinkedInUpdates } from './components/sections/LinkedInUpdates';
 import { Contact } from './components/sections/Contact';
 import { LenisWrapper } from './components/layout/LenisWrapper';
 import { ResumeSheet } from './components/ui/ResumeSheet';
+import { ChatAssistant } from './components/ui/ChatAssistant';
 
 function App() {
   return (
@@ -39,6 +40,7 @@ function App() {
         <Footer />
       </div>
       <ResumeSheet />
+      <ChatAssistant />
       {/* Soft fade where content meets the bottom edge, as in a printed page */}
       <div aria-hidden className="pointer-events-none fixed inset-x-0 bottom-0 z-40 h-16 bg-gradient-to-t from-paper to-transparent" />
     </LenisWrapper>
